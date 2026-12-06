@@ -256,7 +256,7 @@ int main() {
         // trans = glm::scale(trans, glm::vec3(1.5f, 0.5f, 1.0f));
 
         glm::mat4 model(1.0f);
-        model = glm::translate(model, glm::vec3(0.0f, 0.0f, -2.0f));
+        model = glm::translate(model, glm::vec3(0.0f, 0.0f, -3.0f));
         model = glm::rotate(model, (float)glfwGetTime(), glm::vec3(1.0f, 0.0f, 0.0f));
         glm::mat4 view = glm::lookAt(
             cameraPos,

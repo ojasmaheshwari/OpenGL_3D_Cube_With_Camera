@@ -13,6 +13,7 @@ add_executable(${PROJECT_NAME}
 	src/stb_image.cpp
 	src/main.cpp
 	src/shader.h src/shader.cpp
+	README.md
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE Dependencies Dependencies/glad/include)
