@@ -1,6 +1,7 @@
 # Textured 3D Cube with Free Camera in OpenGL
 
 ## Demo
+https://github.com/user-attachments/assets/dcc5b04a-a77b-4184-9794-405fd9bdade1
 
 ## Controls
 - W - Move forward
