@@ -38,7 +38,7 @@ void mouse_callback(GLFWwindow* window, double xpos, double ypos)
     }
 
     float xOffset = (xpos - lastMouseX) * sensitivity;
-    float yOffset = (ypos - lastMouseY) * sensitivity;
+    float yOffset = (lastMouseY - ypos) * sensitivity;
     lastMouseX = xpos;
     lastMouseY = ypos;
 
