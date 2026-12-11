@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 4.0)
-project(ImageAndController)
+project(3DCubeWithCamera)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -10,12 +10,19 @@ find_package(OpenGL REQUIRED)
 
 add_executable(${PROJECT_NAME}
 	Dependencies/glad/src/glad.c
-	src/stb_image.cpp
 	src/main.cpp
-	src/shader.h src/shader.cpp
+	src/Application/stb_image.cpp
+	src/Graphics/shader.cpp
+	src/Graphics/mesh.cpp
+	src/Graphics/texture.cpp
+	src/Math/transform.cpp
+	src/Graphics/camera.cpp
+	src/Application/application.cpp
+	src/Scenes/scene.h src/Scenes/scene.cpp
+	src/Scenes/gamescene.h src/Scenes/gamescene.cpp
 )
 
-target_include_directories(${PROJECT_NAME} PRIVATE Dependencies Dependencies/glad/include)
+target_include_directories(${PROJECT_NAME} PRIVATE Dependencies Dependencies/glad/include src)
 target_link_libraries(${PROJECT_NAME} glfw OpenGL::GL)
 
 # copy shaders to build
