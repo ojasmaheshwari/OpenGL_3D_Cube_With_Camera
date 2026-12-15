@@ -31,7 +31,9 @@ public:
 
     void registerCallbacks(GLFWwindow *window);
 
-    const glm::mat4& getVPMatrix();
+    const glm::mat4& getVPMatrix() const;
+    const glm::mat4& getViewMatrix() const;
+    const glm::mat4& getProjectionMatrix() const;
 
 private:
 
@@ -45,9 +47,9 @@ private:
     unsigned int screen_width;
     unsigned int screen_height;
 
-    glm::vec3 cameraPos;
-    glm::vec3 cameraFront;
-    glm::vec3 cameraUp;
+    glm::vec3 cameraPos{0.0f, 0.0f, 0.0f};
+    glm::vec3 cameraFront{0.0f, 0.0f, -1.0f};
+    glm::vec3 cameraUp{0.0f, 1.0f, 0.0f};
 
     float speed = 2.5f;
     float sensitivity = 0.1f;

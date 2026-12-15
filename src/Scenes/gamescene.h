@@ -2,10 +2,7 @@
 #define GAMESCENE_H
 
 #include "scene.h"
-#include "Graphics/shader.h"
-#include "Graphics/mesh.h"
-#include "Graphics/camera.h"
-#include "Graphics/texture.h"
+#include "Entities/entity.h"
 
 #include <vector>
 
@@ -19,20 +16,15 @@ public:
 
     void processInput() override;
     void update() override;
-    void draw() override;
+    void draw(Renderer &renderer) override;
 
 private:
 
     Application &app;
 
-    std::vector<float> vertices;
+    std::vector<Entity*> entities;
 
-    Shader shader;
-    Mesh mesh;
-    Camera camera;
-
-    Texture texture0;
-    Texture texture1;
+    std::array<glm::vec3, 27> cubeTranslations;
 };
 
 #endif // GAMESCENE_H

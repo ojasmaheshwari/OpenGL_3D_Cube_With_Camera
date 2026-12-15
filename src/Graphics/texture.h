@@ -2,12 +2,12 @@
 #define TEXTURE_H
 
 #include <glad/glad.h>
-#include <cstddef>
+#include <string>
 
 class Texture
 {
 public:
-    Texture(const char* path, GLenum format, std::size_t index, bool flipVertical = false);
+    Texture(const char* path, GLenum format, const std::string &uniformName, bool flipVertical = false);
     ~Texture();
 
     Texture(Texture &&other) noexcept;
@@ -18,9 +18,16 @@ public:
 
     void bind();
 
+    std::string getName() const;
+    void setName(const std::string &name);
+
+    unsigned int getIndex() const;
+
 private:
     unsigned int ID = 0;
-    std::size_t index;
+    unsigned int index;
+    static unsigned int counter;
+    std::string name;
 };
 
 #endif // TEXTURE_H

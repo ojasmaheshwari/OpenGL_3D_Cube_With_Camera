@@ -14,6 +14,8 @@ public:
 
     const glm::mat4& getModel() const;
 
+    const glm::vec3 getPosition() const;
+
 private:
     glm::mat4 model;
 
@@ -24,7 +26,7 @@ private:
 
     // rotation coefficients
     float rotate_angle = 0.0f;
-    float rotate_x = 0.0f;
+    float rotate_x = 1.0f;
     float rotate_y = 0.0f;
     float rotate_z = 0.0f;
 

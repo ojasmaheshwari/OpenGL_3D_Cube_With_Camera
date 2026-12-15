@@ -12,6 +12,7 @@ public:
       VERTEX = 0, FRAGMENT
     };
 
+    Shader();
     Shader(const char* vertexPath, const char* fragmentPath);
     ~Shader();
 
@@ -24,9 +25,14 @@ public:
     void setFloat(const std::string &name, float value) const;
     void setMat4(const std::string &name, const glm::mat4 &value) const;
 
-    // Shader program id
-    unsigned int ID;
+    void load(const char* vertexPath, const char* fragmentPath);
 
+    // Shader program id
+    unsigned int ID = 0;
+
+private:
+
+    void checkEmptyShader() const;
 };
 
 #endif

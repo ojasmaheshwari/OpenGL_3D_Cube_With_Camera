@@ -2,73 +2,21 @@
 #include <GLFW/glfw3.h>
 
 #include "gamescene.h"
-#include "Graphics/texture.h"
-#include "Math/transform.h"
 #include "Application/application.h"
+#include "Entities/cube.h"
+#include "Graphics/renderer.h"
 
 GameScene::GameScene(Application &app)
-    :   app(app),
-        shader("shaders/vertex.glsl", "shaders/fragment.glsl"),
-        camera(app.getWidth(), app.getHeight()),
-        texture0("res/container.jpg", GL_RGB, 0),
-        texture1("res/awesomeface.png", GL_RGBA, 1, true)
+    :   Scene(Camera(app.getWidth(), app.getHeight())),
+        app(app)
 {
-    vertices = std::vector<float>({
-        -0.5f, -0.5f, -0.5f,  0.0f, 0.0f,
-        0.5f, -0.5f, -0.5f,  1.0f, 0.0f,
-        0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
-        0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
-        -0.5f,  0.5f, -0.5f,  0.0f, 1.0f,
-        -0.5f, -0.5f, -0.5f,  0.0f, 0.0f,
-
-        -0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
-        0.5f, -0.5f,  0.5f,  1.0f, 0.0f,
-        0.5f,  0.5f,  0.5f,  1.0f, 1.0f,
-        0.5f,  0.5f,  0.5f,  1.0f, 1.0f,
-        -0.5f,  0.5f,  0.5f,  0.0f, 1.0f,
-        -0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
-
-        -0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
-        -0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
-        -0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-        -0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-        -0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
-        -0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
-
-        0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
-        0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
-        0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-        0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-        0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
-        0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
-
-        -0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-        0.5f, -0.5f, -0.5f,  1.0f, 1.0f,
-        0.5f, -0.5f,  0.5f,  1.0f, 0.0f,
-        0.5f, -0.5f,  0.5f,  1.0f, 0.0f,
-        -0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
-        -0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-
-        -0.5f,  0.5f, -0.5f,  0.0f, 1.0f,
-        0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
-        0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
-        0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
-        -0.5f,  0.5f,  0.5f,  0.0f, 0.0f,
-        -0.5f,  0.5f, -0.5f,  0.0f, 1.0f
-    });
-
-    mesh = std::move(Mesh(vertices));
-    mesh.setAttribute(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void *)0);
-    mesh.setAttribute(1, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)(3 * sizeof(float)));
-
-    texture0.bind();
-    texture1.bind();
-
-    shader.use();
-    shader.setInt("texture0", 0);
-    shader.setInt("texture1", 1);
-
+    camera.moveTo(0, 0, 4.0f);
     camera.registerCallbacks(app.getWindow());
+    camera.setSpeed(5.0f);
+
+    entities.emplace_back(
+        new Cube(*this)
+    );
 }
 
 GameScene::~GameScene()
@@ -83,16 +31,10 @@ void GameScene::update()
 {
 }
 
-void GameScene::draw()
+void GameScene::draw(Renderer &renderer)
 {
-    shader.use();
-
-    Transform transform;
-    transform.rotate((float)glfwGetTime() * 50.0f, 1, 0, 0);
-    transform.translate(0, 0, -2);
-    transform.scale(0.75, 0.75, 0.75);
-
-    shader.setMat4("mvp", camera.getVPMatrix() * transform.getModel());
-
-    mesh.draw();
+    entities[0]->getTransform().rotate(glfwGetTime() * 45.0f, 1.0f, 0.5f, 1.0f);
+    for (auto &entity : entities) {
+        entity->draw(renderer);
+    }
 }

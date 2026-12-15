@@ -2,6 +2,7 @@
 #define APPLICATION_H
 
 #include "Graphics/camera.h"
+#include "Graphics/renderer.h"
 
 class GLFWwindow;
 class Scene;
@@ -39,6 +40,7 @@ private:
     bool running = true;
 
     Scene *currentScene;
+    Renderer renderer;
 
     // Delta time
     float prevTime = 0;

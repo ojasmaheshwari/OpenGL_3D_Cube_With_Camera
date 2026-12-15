@@ -2,9 +2,13 @@
 #include <stb_image.h>
 #include <stdexcept>
 
-Texture::Texture(const char* path, GLenum format, std::size_t index, bool flipVertical)
-    :   index(index)
+unsigned int Texture::counter = 0;
+
+Texture::Texture(const char* path, GLenum format, const std::string &uniformName, bool flipVertical)
+    :   name(uniformName)
 {
+    index = counter++;
+
     glGenTextures(1, &ID);
     glBindTexture(GL_TEXTURE_2D, ID);
 
@@ -42,7 +46,8 @@ void Texture::bind()
 
 Texture::Texture(Texture &&other) noexcept
     :   ID(other.ID),
-        index(other.index)
+        index(other.index),
+        name(other.name)
 {
     other.ID = 0;
 }
@@ -57,8 +62,24 @@ Texture& Texture::operator=(Texture &&other) noexcept
 
     ID = other.ID;
     index = other.index;
+    name = other.name;
 
     other.ID = 0;
 
     return *this;
+}
+
+std::string Texture::getName() const
+{
+    return name;
+}
+
+void Texture::setName(const std::string &name)
+{
+    this->name = name;
+}
+
+unsigned int Texture::getIndex() const
+{
+    return index;
 }

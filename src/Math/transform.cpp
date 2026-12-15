@@ -47,3 +47,8 @@ void Transform::build()
     model = glm::rotate(model, glm::radians(rotate_angle), glm::vec3(rotate_x, rotate_y, rotate_z));
     model = glm::scale(model, glm::vec3(scale_x, scale_y, scale_z));
 }
+
+const glm::vec3 Transform::getPosition() const
+{
+    return glm::vec3(translate_x, translate_y, translate_z);
+}

@@ -1,4 +1,10 @@
 #include "scene.h"
 
-Scene::Scene()
+Scene::Scene(Camera &&camera)
+    :   camera(std::move(camera))
 {}
+
+Camera& Scene::getCamera()
+{
+    return camera;
+}

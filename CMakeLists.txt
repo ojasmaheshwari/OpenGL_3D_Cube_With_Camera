@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 4.0)
-project(3DCubeWithCamera)
+project(3D_Cube_With_Camera)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -20,6 +20,9 @@ add_executable(${PROJECT_NAME}
 	src/Application/application.cpp
 	src/Scenes/scene.h src/Scenes/scene.cpp
 	src/Scenes/gamescene.h src/Scenes/gamescene.cpp
+	src/Entities/entity.h src/Entities/entity.cpp
+	src/Entities/cube.h src/Entities/cube.cpp
+	src/Graphics/renderer.h src/Graphics/renderer.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE Dependencies Dependencies/glad/include src)

@@ -7,9 +7,6 @@
 
 Camera::Camera(unsigned int screen_width, unsigned int screen_height)
     :   screen_width(screen_width), screen_height(screen_height),
-        cameraPos(0.0f, 0.0f, 0.0f),
-        cameraFront(0.0f, 0.0f, -1.0f),
-        cameraUp(0.0f, 1.0f, 0.0f),
         view(glm::identity<glm::mat4>()),
         projection(glm::identity<glm::mat4>()),
         lastMouseX(screen_width / 2),
@@ -18,9 +15,19 @@ Camera::Camera(unsigned int screen_width, unsigned int screen_height)
     build();
 }
 
-const glm::mat4& Camera::getVPMatrix()
+const glm::mat4& Camera::getVPMatrix() const
 {
     return VP;
+}
+
+const glm::mat4& Camera::getViewMatrix() const
+{
+    return view;
+}
+
+const glm::mat4& Camera::getProjectionMatrix() const
+{
+    return projection;
 }
 
 void Camera::build()

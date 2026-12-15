@@ -9,6 +9,7 @@
 Application::Application()
 {
     initializeGlfwAndGLAD();
+    renderer.init();
 
     currentScene = new GameScene(*this);
 }
@@ -89,7 +90,9 @@ void Application::draw()
 {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-    currentScene->draw();
+    renderer.beginFrame(currentScene->getCamera());
+
+    currentScene->draw(renderer);
 
     glfwSwapBuffers(window);
     glfwPollEvents();
